@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Betroia VIP 诊断与改版方案 v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 版式：单栏长文报告。顶部一页结论，其后按「阶梯 / 钱 / 问题 / 方案 / 预算 / KPI / 局限」顺序展开；数字用等宽对齐，图表用同一比例尺的横条。 */
+:root{
+  --bg:#f4f5f8; --surface:#ffffff; --ink:#161b26; --muted:#5a6375; --line:#dcdfe6;
+  --gold:#9a6200; --gold-soft:#f6ead2; --bad:#b3261e; --bad-soft:#fbe6e4; --good:#1b7443; --good-soft:#e1f3e8; --warn:#8a5a00; --warn-soft:#fbf0d6; --bar:#34507e; --bar2:#c98a1a;
+  --f-body:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --f-head:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f131a; --surface:#171d27; --ink:#e7eaf0; --muted:#98a2b4; --line:#2a3240;
+  --gold:#e3a93f; --gold-soft:#33290f; --bad:#ff8f86; --bad-soft:#3a1a18; --good:#72d49b; --good-soft:#143021; --warn:#e9b955; --warn-soft:#33280d; --bar:#7f9fd6; --bar2:#e3a93f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f131a; --surface:#171d27; --ink:#e7eaf0; --muted:#98a2b4; --line:#2a3240;
+  --gold:#e3a93f; --gold-soft:#33290f; --bad:#ff8f86; --bad-soft:#3a1a18; --good:#72d49b; --good-soft:#143021; --warn:#e9b955; --warn-soft:#33280d; --bar:#7f9fd6; --bar2:#e3a93f; color-scheme:dark }
+html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+header .eyebrow{font-size:13px;letter-spacing:.08em;color:var(--gold);font-weight:600}
+h1{font-family:var(--f-head);font-size:clamp(28px,5vw,40px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--f-head);font-size:24px;line-height:1.3;margin:0 0 14px;text-wrap:balance;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:17px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch} ul,ol{margin:0 0 12px;padding-left:1.3em;max-width:68ch} li{margin-bottom:6px}
+.meta{color:var(--muted);font-size:14px}
+.thesis{font-size:19px;font-weight:600;line-height:1.6;background:var(--gold-soft);border-radius:10px;padding:16px 18px;max-width:none}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 10px}
+.summary ol{max-width:none;padding-left:1.4em} .summary li{margin-bottom:14px} .summary li b:first-child{display:block}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 18px}
+.gloss div{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;min-width:0} .gloss b{color:var(--ink)}
+.tw{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap} tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--gold-soft);font-weight:600} tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ok{background:var(--good-soft);color:var(--good)} .no{background:var(--bad-soft);color:var(--bad)} .un{background:var(--warn-soft);color:var(--warn)}
+.note{font-size:14px;color:var(--muted);max-width:68ch}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:10px 0 14px}
+.chart h4{margin:0 0 12px;font-size:14px;font-weight:600}
+.row{display:grid;grid-template-columns:92px 1fr 56px;gap:10px;align-items:center;font-size:13px;margin-bottom:7px;font-variant-numeric:tabular-nums}
+.row .t{color:var(--muted)} .row .v{text-align:right;font-weight:600}
+.track{height:14px;background:var(--bg);border-radius:3px;overflow:hidden;min-width:0} .fill{height:100%;background:var(--bar);border-radius:3px} .fill.b{background:var(--bar2)} .fill.r{background:var(--bad)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.pair .track{height:9px;margin-bottom:3px}
+.move{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 8px;margin-bottom:14px}
+.move h3{margin-top:0} .move .tag{font-family:var(--f-head);color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.ledger div{background:var(--bg);border-radius:8px;padding:10px 12px;min-width:0} .ledger span{display:block;font-size:12px;color:var(--muted)} .ledger b{font-family:var(--f-head);font-size:20px;font-variant-numeric:tabular-nums}
+.decide{border:2px solid var(--gold);border-radius:12px;padding:16px 20px 6px;background:var(--surface)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">BETROIA · 墨西哥 · MXN</div>
+  <h1>VIP 诊断与改版方案 v2</h1>
+  <div class="meta">基于原始明细逐行重算：5,667,038 行，2026-10-01 至 11-25（墨西哥时间）。结合现行 VIP 升级设定和活动页 11-20 版的 19 条活动。完成于 2026-11-29。</div>
+</header>
+
+<section>
+  <h2>一页结论（5 分钟版）</h2>
+  <p class="thesis">VIP 体系现在是个摆设。钱没少花，但花在了 VIP 体系之外；高等级玩家该拿的，又被上限截住了。</p>
+  <div class="gloss">
+    <div><b>彩金</b>：平台送给玩家的钱（礼金、返利、返现）。本文金额都指彩金。</div>
+    <div><b>打码倍数</b>：送你 100，要投注满 100 × N 才能提现。倍数越低越接近现金。</div>
+    <div><b>撞顶</b>：返利算出来超过该等级上限，只按上限发。</div>
+  </div>
+  <div class="summary"><ol>
+    <li><b>前一版的数字可信，但有两处解读错了，方案要跟着改。</b>16 条待验证结论里 12 条属实。日返水的 VIP7 上限没有问题，不用修。月奖金 VIP5–7 发不出去，大概率不是没开，而是门槛定得比升级还难，光「补开」没用。</li>
+    <li><b>VIP 玩家拿到的钱，七成以上不是 VIP 体系发的。</b>8 周发出 2,390 万，VIP 专属五项只有 501 万，占 21%。一个 VIP7 玩家拿到的彩金里，77% 来自人人都有的活动。升不升级，差别不大。</li>
+    <li><b>阶梯有三道坎，越往上越陡。</b>同一批人的升级率：VIP7 升 VIP8 是 41%，VIP8 升 VIP9 是 29%，VIP9 升 VIP10 只有 11%。而留存是等级越高越好。把人推过这三道坎，是 VIP 体系最值钱的工作。</li>
+    <li><b>高等级的两项核心权益都被上限压扁了。</b>VIP9 的周亏损返利 39% 撞顶，日返水 36% 撞顶；VIP10 是 49% 和 52%。竞标赛奖励 11-02 之后就停了，VIP10 的周人均彩金已经跌了 44%。</li>
+    <li><b>真正的大钱和风险在 VIP 之外，有四处要马上查。</b>首充高档位 15 天发了 101 万；一个 8 倍打码的旧版新人亏损返现还在发；320 万存款优惠的打码倍数记录是 0；日亏损返现 258 万，比任何一项 VIP 权益都多。</li>
+  </ol></div>
+  <p style="margin-top:16px"><b>方案方向：不加预算，把钱换个发法。</b>把人人都有的日亏损返现，在 VIP7 以上改成更厚的 VIP 周亏损返利；省下的钱用来放宽高等级上限、在三道坎的半路上设奖励。最坏情况下 8 周净增不超过 20 万，占总发放 0.8%。</p>
+</section>
+
+<section>
+  <h2>复核结果：前一版 16 条结论</h2>
+  <div class="tw"><table>
+    <tr><th>#</th><th>状态</th><th>前一版说法</th><th>重算结果</th></tr>
+    <tr><td>H1</td><td><span class="pill ok">属实</span></td><td>总 5,667,038 行，已领取 5,604,664 行，总额 23,896,331</td><td>行数一致；总额 23,895,485.69，差 845，来自导出时间不同</td></tr>
+    <tr><td>H2</td><td><span class="pill ok">属实</span></td><td>VIP 五项约 501 万，占 21%</td><td>5,012,310.92，占 20.98%</td></tr>
+    <tr><td>H3</td><td><span class="pill ok">属实</span></td><td>升级礼金金额对、无人重复领、打码全是 5 倍</td><td>304,497 笔，11 个金额值，重复 0 例，100% 是 5 倍</td></tr>
+    <tr><td>H4</td><td><span class="pill ok">属实</span></td><td>月奖金 VIP5–7 一笔都没有</td><td>0 笔。原因更像门槛设计上领不到，见问题 P0-5</td></tr>
+    <tr><td>H5</td><td><span class="pill no">不实</span></td><td>日返水 VIP6 = VIP7 = 7，VIP7 疑似漏改</td><td>VIP6 上限实际是 5，出现 7 的全期只有 1 笔。VIP7 没问题</td></tr>
+    <tr><td>H6</td><td><span class="pill un">无法判断</span></td><td>12,043 个会员日一天领多笔，最多 30 笔</td><td>笔数属实，涉及 77,558。明细里没有结算日，判断不了是不是多发</td></tr>
+    <tr><td>H7</td><td><span class="pill ok">属实</span></td><td>周亏损撞顶 VIP7 22%、VIP9 39%、VIP10 49%、VIP11–12 60%</td><td>21.8%、38.6%、48.8%、60%，0 笔超限</td></tr>
+    <tr><td>H8</td><td><span class="pill ok">属实</span></td><td>495 个会员周一周领多笔</td><td>495 个，涉及 8,812</td></tr>
+    <tr><td>H9</td><td><span class="pill ok">属实</span></td><td>体育周返利全期 13,133，领取率 0.7%–7%</td><td>13,132.80，2,964 人，另有 385 笔没人领</td></tr>
+    <tr><td>H10</td><td><span class="pill ok">属实</span></td><td>竞标赛占 VIP10 的 23.0%、VIP11 的 45.5%</td><td>23.01%、45.49%。最后一笔在 11-02，不是 11-25</td></tr>
+    <tr><td>H11</td><td><span class="pill ok">属实</span></td><td>VIP7 有 55 人领首充共 192,157</td><td>一致。是大额首充玩家先玩后领，等级记的是领取那一刻</td></tr>
+    <tr><td>H12</td><td><span class="pill ok">属实</span></td><td>系统赠送 23 人共 33,198</td><td>一致。备注显示全是测试号和素材录制号，不可提现</td></tr>
+    <tr><td>H13</td><td><span class="pill ok">属实</span></td><td>「无优惠标签」99.8% 未知；「是」833 笔 131,842</td><td>99.84%；833 笔 131,841.84</td></tr>
+    <tr><td>H14</td><td><span class="pill ok">属实</span></td><td>待领取 62,345 笔 431,576；过期 29 笔</td><td>一致。其中日亏损返现 249,131</td></tr>
+    <tr><td>H15</td><td><span class="pill no">部分不实</span></td><td>跳多级时中间礼金记在升级后等级下</td><td>现象属实，机制不对：是礼金要手动领，很多人升了几级才回来补领</td></tr>
+    <tr><td>H16</td><td><span class="pill no">部分不实</span></td><td>309 行里 293 行一致、16 行有差异</td><td>294 行一致、15 行有差异；差额 121 笔 561.72 属实</td></tr>
+  </table></div>
+  <p class="note">数据质量：全字段重复行 0 组，5,667,038 个奖励记录 ID 全部唯一。发放金额和发放点数 ÷ 10,000 逐笔相等。</p>
+</section>
+
+<section>
+  <h2>阶梯哪里断层</h2>
+  <p>「同批人升级率」的算法：前 4 周升到 N 级的人里，到期末有多少升到了 N+1 级。</p>
+  <div class="chart">
+    <h4>同批人升级率（%）</h4>
+    <div class="row"><span class="t">VIP2 → 3</span><div class="track"><div class="fill" style="width:77.9%"></div></div><span class="v">77.9</span></div>
+    <div class="row"><span class="t">VIP3 → 4</span><div class="track"><div class="fill" style="width:79.9%"></div></div><span class="v">79.9</span></div>
+    <div class="row"><span class="t">VIP4 → 5</span><div class="track"><div class="fill" style="width:74.8%"></div></div><span class="v">74.8</span></div>
+    <div class="row"><span class="t">VIP5 → 6</span><div class="track"><div class="fill" style="width:60.9%"></div></div><span class="v">60.9</span></div>
+    <div class="row"><span class="t">VIP6 → 7</span><div class="track"><div class="fill" style="width:64.8%"></div></div><span class="v">64.8</span></div>
+    <div class="row"><span class="t">VIP7 → 8</span><div class="track"><div class="fill r" style="width:41.4%"></div></div><span class="v">41.4</span></div>
+    <div class="row"><span class="t">VIP8 → 9</span><div class="track"><div class="fill r" style="width:29.1%"></div></div><span class="v">29.1</span></div>
+    <div class="row"><span class="t">VIP9 → 10</span><div class="track"><div class="fill r" style="width:11%"></div></div><span class="v">11.0</span></div>
+    <div class="legend"><span><i style="background:var(--bad)"></i>三道坎</span><span>横条满格 = 100%</span></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>升到</th><th class="n">所需 EXP</th><th class="n">8 周升到人数</th><th class="n">升级用时中位数</th><th class="n">升级礼金</th><th class="n">礼金 ÷ 新增 EXP</th></tr>
+    <tr><td>VIP2</td><td class="n">200</td><td class="n">83,247</td><td class="n">—</td><td class="n">1</td><td class="n">0.50%</td></tr>
+    <tr><td>VIP3</td><td class="n">500</td><td class="n">67,156</td><td class="n">当天</td><td class="n">2</td><td class="n">0.67%</td></tr>
+    <tr><td>VIP4</td><td class="n">1,000</td><td class="n">55,307</td><td class="n">当天</td><td class="n">3</td><td class="n">0.60%</td></tr>
+    <tr><td>VIP5</td><td class="n">2,000</td><td class="n">43,105</td><td class="n">当天</td><td class="n">5</td><td class="n">0.50%</td></tr>
+    <tr><td>VIP6</td><td class="n">5,000</td><td class="n">27,811</td><td class="n">1.7 天</td><td class="n">7</td><td class="n">0.23%</td></tr>
+    <tr><td>VIP7</td><td class="n">10,000</td><td class="n">18,152</td><td class="n">3 天</td><td class="n">10</td><td class="n">0.20%</td></tr>
+    <tr class="hl"><td>VIP8</td><td class="n">30,000</td><td class="n">7,514</td><td class="n">9.2 天</td><td class="n">30</td><td class="n">0.15%</td></tr>
+    <tr class="hl"><td>VIP9</td><td class="n">100,000</td><td class="n">1,999</td><td class="n">16.2 天</td><td class="n">100</td><td class="n">0.14%</td></tr>
+    <tr class="hl"><td>VIP10</td><td class="n">500,000</td><td class="n">185</td><td class="n">15.8 天</td><td class="n">500</td><td class="n">0.13%</td></tr>
+    <tr><td>VIP11</td><td class="n">2,000,000</td><td class="n">16</td><td class="n">8.9 天</td><td class="n">1,000</td><td class="n">0.07%</td></tr>
+    <tr><td>VIP12</td><td class="n">10,000,000</td><td class="n">5</td><td class="n">—</td><td class="n">5,000</td><td class="n">0.06%</td></tr>
+  </table></div>
+  <ul>
+    <li><b>VIP2–5 是自动扶梯。</b>多数人注册当天连升三四级，1–5 MXN 的礼金没起到引导作用。</li>
+    <li><b>VIP7 到 VIP8 是第一道真正的坎。</b>EXP 要求从 1 万跳到 3 万，升级率从 65% 掉到 41%。</li>
+    <li><b>VIP9 到 VIP10 是悬崖。</b>EXP 要求乘以 5，只有 11% 的人过得去。而且礼金只在终点发，中途零反馈。</li>
+  </ul>
+  <div class="chart">
+    <h4>为什么值得修：14 天留存跟着等级走（%）</h4>
+    <div class="row"><span class="t">VIP1</span><div class="track"><div class="fill b" style="width:5.2%"></div></div><span class="v">5</span></div>
+    <div class="row"><span class="t">VIP3</span><div class="track"><div class="fill b" style="width:26.4%"></div></div><span class="v">26</span></div>
+    <div class="row"><span class="t">VIP5</span><div class="track"><div class="fill b" style="width:45.1%"></div></div><span class="v">45</span></div>
+    <div class="row"><span class="t">VIP7</span><div class="track"><div class="fill b" style="width:65.9%"></div></div><span class="v">66</span></div>
+    <div class="row"><span class="t">VIP8</span><div class="track"><div class="fill b" style="width:76.1%"></div></div><span class="v">76</span></div>
+    <div class="row"><span class="t">VIP9</span><div class="track"><div class="fill b" style="width:80.9%"></div></div><span class="v">81</span></div>
+    <div class="legend"><span>前 4 周最高等级为该级的人，最后 14 天是否还有彩金领取记录。是代理指标，不是投注活跃。</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>钱花在哪里</h2>
+  <div class="tw"><table>
+    <tr><th>类别</th><th class="n">8 周金额</th><th class="n">占比</th><th>VIP 专属</th></tr>
+    <tr><td>充值加赠（存款优惠道具 320 万 + 连续充值 186 万）</td><td class="n">5,055,993</td><td class="n">21.2%</td><td>否</td></tr>
+    <tr><td>救济金和亏损返现（日亏损返现 258 万 + 新人日亏损 98 万 + 投充比救济金 82 万）</td><td class="n">4,377,952</td><td class="n">18.3%</td><td>否</td></tr>
+    <tr><td>游戏道具</td><td class="n">3,021,275</td><td class="n">12.6%</td><td>否</td></tr>
+    <tr><td>首充</td><td class="n">2,150,502</td><td class="n">9.0%</td><td>否</td></tr>
+    <tr class="hl"><td>VIP 日返水</td><td class="n">1,661,061</td><td class="n">7.0%</td><td>是</td></tr>
+    <tr class="hl"><td>VIP 周亏损返利</td><td class="n">1,650,439</td><td class="n">6.9%</td><td>是</td></tr>
+    <tr class="hl"><td>VIP 升级礼金</td><td class="n">1,534,022</td><td class="n">6.4%</td><td>是</td></tr>
+    <tr><td>转盘</td><td class="n">1,388,223</td><td class="n">5.8%</td><td>部分（Super 转盘 43 万）</td></tr>
+    <tr><td>扭蛋</td><td class="n">1,019,602</td><td class="n">4.3%</td><td>否</td></tr>
+    <tr><td>竞标赛和厂商活动</td><td class="n">647,069</td><td class="n">2.7%</td><td>否（厂商出资，待确认）</td></tr>
+    <tr><td>代理和邀请佣金</td><td class="n">611,510</td><td class="n">2.6%</td><td>否</td></tr>
+    <tr><td>幸运翻卡（11-06 已下线）</td><td class="n">442,724</td><td class="n">1.9%</td><td>否</td></tr>
+    <tr><td>其他</td><td class="n">168,324</td><td class="n">0.7%</td><td>否</td></tr>
+    <tr class="hl"><td>VIP 月奖金</td><td class="n">153,656</td><td class="n">0.6%</td><td>是</td></tr>
+    <tr class="hl"><td>VIP 体育周返利</td><td class="n">13,133</td><td class="n">0.05%</td><td>是</td></tr>
+    <tr class="tot"><td>合计</td><td class="n">23,895,486</td><td class="n">100%</td><td>VIP 五项 5,012,311，占 21.0%</td></tr>
+  </table></div>
+  <div class="chart">
+    <h4>每个等级拿到的彩金里，VIP 专属权益占多少（%）</h4>
+    <div class="row"><span class="t">VIP5</span><div class="track"><div class="fill" style="width:20.6%"></div></div><span class="v">21</span></div>
+    <div class="row"><span class="t">VIP6</span><div class="track"><div class="fill" style="width:22%"></div></div><span class="v">22</span></div>
+    <div class="row"><span class="t">VIP7</span><div class="track"><div class="fill" style="width:22.6%"></div></div><span class="v">23</span></div>
+    <div class="row"><span class="t">VIP8</span><div class="track"><div class="fill" style="width:28.6%"></div></div><span class="v">29</span></div>
+    <div class="row"><span class="t">VIP9</span><div class="track"><div class="fill" style="width:35.1%"></div></div><span class="v">35</span></div>
+    <div class="row"><span class="t">VIP10</span><div class="track"><div class="fill" style="width:40.7%"></div></div><span class="v">41</span></div>
+  </div>
+  <ul>
+    <li>VIP7 和 VIP8 两档合计拿走 858 万，占全站 35.9%。这是成本的主战场。</li>
+    <li>彩金高度集中：前 1% 的会员拿走 24.6%，前 10% 拿走 67.6%，中位数会员 8 周只拿到 25 MXN。</li>
+    <li>全站周发放从 10-12 那周的 239 万涨到 11-16 那周的 352 万，五周涨 47%。没有 GGR 数据，判断不了是健康增长还是成本失控。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>问题清单</h2>
+  <h3>P0：配置和风控，先查后改</h3>
+  <div class="tw"><table>
+    <tr><th>#</th><th>问题</th><th>证据</th><th>找谁</th></tr>
+    <tr><td>P0-1</td><td>存款优惠道具的打码倍数记录全是 0</td><td>135,538 笔共 3,196,363。活动页写 15 倍。如果真是 0 倍，是最大的一个洞</td><td>后台</td></tr>
+    <tr><td>P0-2</td><td>旧版「新人日亏损返现」一直在发</td><td>8 倍打码版本 10-01 至 11-25 共 793,435。活动页写的是 11-10 上线、5 倍、注册 3 天内。新旧合计的领取人里有 VIP7 2,262 人、VIP9 72 人</td><td>运营、后台</td></tr>
+    <tr><td>P0-3</td><td>首充高档位成本陡增</td><td>11-10 改档后，30 倍打码的首充 405 笔共 1,014,000，占 8 周首充总额 47%。11-16 后首充日均笔数从 931 降到 414，日均成本从 30,699 升到 73,836</td><td>运营、风控</td></tr>
+    <tr><td>P0-4</td><td>首充有两天打码是 0</td><td>10-16 至 10-17，841 笔共 19,574</td><td>运营</td></tr>
+    <tr><td>P0-5</td><td>月奖金 VIP5–7 承诺了但没人拿得到</td><td>0 笔。门槛是上月投注 1 万 / 2 万 / 3 万，而升到下一级只要累计 5,000 / 1 万 / 3 万 EXP。前提是 1 EXP 约等于 1 MXN 投注，待确认</td><td>运营</td></tr>
+    <tr><td>P0-6</td><td>日亏损返现出现过 500</td><td>VIP8–11 单笔最高 500，现行最高档 250</td><td>运营</td></tr>
+    <tr><td>P0-7</td><td>「无优惠标签 = 是」的 833 笔</td><td>首充 25 笔 72,410，存款优惠道具 141 笔 53,174</td><td>风控抽查</td></tr>
+  </table></div>
+  <p class="note">从前一版 P0 里删掉两项：「修日返水 VIP7 上限」（VIP7 没问题）和「系统赠送抽查」（全是测试号和素材号）。「日返水一日多笔」降级为待查。</p>
+
+  <h3>结构性问题</h3>
+  <div class="chart pair">
+    <h4>高等级的两项核心权益撞顶比例（%）</h4>
+    <div class="row"><span class="t">VIP7</span><div><div class="track"><div class="fill" style="width:21.8%"></div></div><div class="track"><div class="fill b" style="width:16.9%"></div></div></div><span class="v">22 / 17</span></div>
+    <div class="row"><span class="t">VIP8</span><div><div class="track"><div class="fill" style="width:26.2%"></div></div><div class="track"><div class="fill b" style="width:23.6%"></div></div></div><span class="v">26 / 24</span></div>
+    <div class="row"><span class="t">VIP9</span><div><div class="track"><div class="fill" style="width:38.6%"></div></div><div class="track"><div class="fill b" style="width:36.2%"></div></div></div><span class="v">39 / 36</span></div>
+    <div class="row"><span class="t">VIP10</span><div><div class="track"><div class="fill" style="width:48.8%"></div></div><div class="track"><div class="fill b" style="width:52%"></div></div></div><span class="v">49 / 52</span></div>
+    <div class="row"><span class="t">VIP11</span><div><div class="track"><div class="fill" style="width:60%"></div></div><div class="track"><div class="fill b" style="width:65.7%"></div></div></div><span class="v">60 / 66</span></div>
+    <div class="row"><span class="t">VIP12</span><div><div class="track"><div class="fill" style="width:60%"></div></div><div class="track"><div class="fill b" style="width:57.1%"></div></div></div><span class="v">60 / 57</span></div>
+    <div class="legend"><span><i style="background:var(--bar)"></i>周亏损返利</span><span><i style="background:var(--bar2)"></i>日返水</span></div>
+  </div>
+  <ul>
+    <li><b>VIP 专属权益没有分量。</b>VIP7 玩家 8 周从日亏损返现拿到 606,479，从 VIP 周亏损返利拿到 382,350。人人都有的活动，比 VIP 专属的给得还多。VIP7 以上有 20,979 人两项都在领。</li>
+    <li><b>三道坎上没有任何牵引。</b>礼金只在终点发。VIP9 的玩家要再投 40 万才见到下一笔 500。</li>
+    <li><b>上限把高等级压扁了。</b>VIP9 日返水名义 0.40%、上限 15，一天老虎机投注超过 3,750 的部分就不返了。</li>
+    <li><b>高等级的回馈已经在缩水。</b>竞标赛奖励 11-02 后没有了。周人均彩金：VIP10 从 1,020 跌到 576，VIP11 从 5,580 跌到 1,507。</li>
+    <li><b>两项权益基本没人用。</b>体育周返利 8 周只发了 13,133，领取率 0.7%–7%。月奖金 VIP5–7 为零。</li>
+    <li><b>领取有摩擦。</b>升级礼金和月奖金只能在 App 和 H5 领。四分之一的礼金是升了好几级才回来补领的。</li>
+    <li><b>低等级的日亏损返现发了没人领。</b>VIP1 待领取 4,766 笔，已领取才 6,030 笔。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>改版方案</h2>
+  <p>原则：不加预算，把钱从「人人都有」挪到「升级才有」。成本估算以这 8 周为基准期。</p>
+
+  <div class="move"><div class="tag">MOVE 1 · 本周 · 零成本</div>
+    <h3>查清七个 P0</h3>
+    <p>P0-1、P0-2、P0-3 金额最大，先查。P0-5 查清之前，把活动页上 VIP5–7 的月工资行加注或暂时撤下，不要公开展示领不到的权益。</p>
+  </div>
+
+  <div class="move"><div class="tag">MOVE 2 · 核心动作</div>
+    <h3>VIP7 以上，把日亏损返现并进 VIP 周亏损返利</h3>
+    <p>VIP7 及以上不再发日亏损返现，VIP 周亏损返利的上限提到 3 倍（VIP7 25 改 75，VIP8 50 改 150，VIP9 100 改 300，VIP10 300 改 900，VIP11 1,000 改 3,000，VIP12 3,000 改 9,000）。VIP1–6 不动。</p>
+    <div class="ledger"><div><span>省下</span><b>1,688,662</b></div><div><span>多发（上限）</span><b>1,334,900</b></div><div><span>净省（至少）</span><b>353,762</b></div></div>
+    <ul>
+      <li><b>为什么是 VIP7 以上</b>，不是草稿里的 VIP5 以上：VIP5–6 的日亏损返现单笔只有 5–6 MXN，是留住中低层的日常钩子。VIP7 以上才是同一群人领两份的重灾区。</li>
+      <li><b>为什么是 3 倍</b>，不是草稿里的 +50%：草稿等于净砍，拿走 169 万、最多还回 33 万。3 倍是拿走日结的小钱，换成周结的大钱。</li>
+      <li><b>风险</b>：日结改周结可能影响日活。先拿 VIP7–8 各抽一半人做 2 周 A/B，周投注和 14 天留存不低于对照组再全量。</li>
+    </ul>
+  </div>
+
+  <div class="move"><div class="tag">MOVE 3</div>
+    <h3>VIP9 以上，日返水上限翻倍</h3>
+    <p>15 / 30 / 100 / 500 改为 30 / 60 / 200 / 1,000。比例不动，只放上限，钱只流向真正在大量投注的人。</p>
+    <div class="ledger"><div><span>多发（上限）</span><b>268,030</b></div><div><span>涉及撞顶记录</span><b>14,091 笔</b></div></div>
+  </div>
+
+  <div class="move"><div class="tag">MOVE 4</div>
+    <h3>在三道坎的半路设「半程宝箱」，礼金表不大动</h3>
+    <div class="tw"><table>
+      <tr><th>位置</th><th class="n">触发 EXP</th><th class="n">奖励</th><th class="n">估计触发人数</th><th class="n">估计成本</th></tr>
+      <tr><td>VIP7 半程</td><td class="n">20,000</td><td class="n">10</td><td class="n">约 11,700</td><td class="n">约 117,000</td></tr>
+      <tr><td>VIP8 半程</td><td class="n">65,000</td><td class="n">30</td><td class="n">约 3,900</td><td class="n">约 116,000</td></tr>
+      <tr><td>VIP9 半程</td><td class="n">300,000</td><td class="n">100</td><td class="n">约 610</td><td class="n">约 61,000</td></tr>
+      <tr class="tot"><td>合计</td><td></td><td></td><td></td><td class="n">约 294,000</td></tr>
+    </table></div>
+    <p class="note">触发人数是估的，取相邻两级到达人数的几何平均。准确数字要 EXP 分布，找 DBA。</p>
+    <p>草稿把礼金表整体上调，8 周多花约 459,000，但钱还是只在终点发。半路给一次反馈，花得更少，位置正好在人放弃的地方。门槛不下调。</p>
+  </div>
+
+  <div class="move"><div class="tag">MOVE 5</div>
+    <h3>补高等级的回馈缺口</h3>
+    <p>先问 PP 和其他厂商 1 月之后有没有周竞标赛档期，厂商出资的钱优先拿。没有档期的话，1 月起做平台自营的 VIP9 以上周排行，建议周奖池 40,000 起步。参考：10-01 至 11-02 竞标赛每周给 VIP9–11 发约 98,000。VIP10 以上配专属客服。</p>
+  </div>
+
+  <div class="move"><div class="tag">MOVE 6</div>
+    <h3>清掉两项没人用的权益</h3>
+    <ul>
+      <li><b>体育周返利</b>：下线，改为赛事周体育投注 EXP 乘 1.5。</li>
+      <li><b>月奖金 VIP5–7</b>：建议只留 VIP7 并把门槛降到上月投注 10,000，VIP5、VIP6 取消。按 VIP8 现在 22%–42% 的领取率估，VIP7 每月约 14 万–27 万。放第二阶段。</li>
+    </ul>
+  </div>
+
+  <div class="move"><div class="tag">MOVE 7</div>
+    <h3>把 VIP 页面做成「升一级多拿什么」</h3>
+    <p>加各等级权益对比表；升级礼金和月奖金开放 PC 端领取或自动到账；进度条上标出半程宝箱的位置。</p>
+  </div>
+
+  <div class="decide">
+    <h3 style="margin-top:0">需要拍板的三件事</h3>
+    <ol>
+      <li><b>Move 2 的范围</b>：建议 VIP7 以上、上限 3 倍。草稿是 VIP5 以上、+50%。</li>
+      <li><b>Move 5 的自营排行</b>：做不做，周奖池多少。</li>
+      <li><b>VIP7 月奖金</b>：第二阶段要不要开，每月 14 万–27 万。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>预算平衡表</h2>
+  <p>以 8 周为单位。「多发」全部按上限算：假设现在撞顶的每一笔都撞到新顶。</p>
+  <div class="tw"><table>
+    <tr><th>动作</th><th class="n">省下</th><th class="n">多发（上限）</th></tr>
+    <tr><td>Move 2：VIP7 以上停日亏损返现</td><td class="n">1,688,662</td><td class="n"></td></tr>
+    <tr><td>Move 2：周亏损返利上限 3 倍</td><td class="n"></td><td class="n">1,334,900</td></tr>
+    <tr><td>Move 3：VIP9 以上日返水上限翻倍</td><td class="n"></td><td class="n">268,030</td></tr>
+    <tr><td>Move 4：三个半程宝箱（估）</td><td class="n"></td><td class="n">294,000</td></tr>
+    <tr><td>Move 6：体育周返利下线</td><td class="n">13,133</td><td class="n"></td></tr>
+    <tr class="tot"><td>小计</td><td class="n">1,701,795</td><td class="n">1,896,930</td></tr>
+    <tr class="hl"><td>最坏情况净增</td><td class="n" colspan="2">195,135（每周约 24,000，占周发放 0.7%–1.0%）</td></tr>
+  </table></div>
+  <ul>
+    <li>实际多发会明显低于上限，整体接近持平。</li>
+    <li>如果 P0-2 确认是漏洞并堵上，新人日亏损返现里 VIP5 以上领走的 477,452 足够覆盖全部净增。</li>
+    <li>没算进去：Move 5 的自营排行、Move 6 的 VIP7 月奖金。这两项是增量，要单独批。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>验证 KPI</h2>
+  <div class="tw"><table>
+    <tr><th>指标</th><th class="n">现在的基线</th><th>目标</th><th>对应动作</th></tr>
+    <tr><td>VIP7 升 VIP8 同批人升级率</td><td class="n">41.4%</td><td>升</td><td>Move 4</td></tr>
+    <tr><td>VIP8 升 VIP9</td><td class="n">29.1%</td><td>升</td><td>Move 4</td></tr>
+    <tr><td>VIP9 升 VIP10</td><td class="n">11.0%</td><td>升</td><td>Move 3、4</td></tr>
+    <tr><td>VIP 五项占彩金比例（VIP7 / 8 / 9）</td><td class="n">23% / 29% / 35%</td><td>40% 以上</td><td>Move 2</td></tr>
+    <tr><td>周亏损返利撞顶比例（VIP9）</td><td class="n">38.6%</td><td>20% 以下</td><td>Move 2</td></tr>
+    <tr><td>日返水撞顶比例（VIP9）</td><td class="n">36.2%</td><td>20% 以下</td><td>Move 3</td></tr>
+    <tr><td>14 天留存（VIP7 / 8 / 9）</td><td class="n">66% / 76% / 81%</td><td>不降</td><td>Move 2 的护栏</td></tr>
+    <tr><td>VIP7 以上日活</td><td class="n">缺</td><td>不降</td><td>Move 2 的护栏</td></tr>
+    <tr><td>彩金 ÷ GGR</td><td class="n">缺</td><td>不升</td><td>全部</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>数据口径与局限</h2>
+  <ul>
+    <li>金额用「发放金额」。「已领取」指 5,604,664 行；待领取 62,345 行和过期扣除 29 行不在各项金额里。</li>
+    <li>等级是领取那一刻的等级。同一会员等级倒退的情况在 548 万对相邻记录里只有 33 对。</li>
+    <li>活跃人数来自「需求三」表，用的是最新等级，和彩金的等级口径不一致，等级之间只看相对差异。</li>
+    <li>标「上限」的是最坏情况，标「估」的依赖所写假设，都不是预测值。</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>还缺什么</th><th>影响</th><th>找谁</th></tr>
+    <tr><td>投注和 GGR</td><td>算不了彩金占 GGR 的比例，判断不了周发放上涨 47% 是好是坏</td><td>DBA</td></tr>
+    <tr><td>EXP 和投注的换算比例</td><td>月奖金 VIP5–7 的结论建立在 1 EXP 约等于 1 MXN 的假设上</td><td>运营</td></tr>
+    <tr><td>各等级 EXP 分布、等级变更日志</td><td>半程宝箱触发人数是估的；升级但没领礼金的人看不到</td><td>DBA</td></tr>
+    <tr><td>道具价值表</td><td>约 217 万笔金额为 0 的道具发放没有折算成本</td><td>运营</td></tr>
+    <tr><td>日返水结算记录</td><td>一日多笔判断不了是不是多发</td><td>后台</td></tr>
+    <tr><td>日亏损返现历史档位表</td><td>单笔 500 的来源不明</td><td>运营</td></tr>
+    <tr><td>405 个高档位首充账号的充值、打码、提现</td><td>P0-3 是好事还是套利判断不了</td><td>运营、风控</td></tr>
+  </table></div>
+</section>
+
+<footer>数据来源：Betroia 奖励发放记录明细 001–006（DBA 导出）、DBA 汇总表、需求三分母表、活动页 11-20 版。本页不含任何会员 ID。完整复核表和聚合 CSV 在 Drive 的明细文件夹。</footer>
+</div>
+</body>
+</html>
