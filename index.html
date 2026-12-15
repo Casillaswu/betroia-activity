@@ -318,6 +318,40 @@ html{scroll-padding-top:calc(var(--barh) + 12px)}
   .arch>summary,.arch .archin{padding-left:14px;padding-right:14px}
 }
 
+
+/* ===== r19：日志锚点、复制链接、相关变更、待上线 ===== */
+.lgl li{scroll-margin-top:8px}
+.tgw{display:inline-flex;align-items:center;gap:6px;align-self:center}
+.cplk{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--faint);font:inherit;font-size:var(--t4);cursor:pointer}
+.cplk svg{width:14px;height:14px}
+.cplk:hover{color:var(--ink);background:var(--s2)}
+.cplk:focus-visible{outline:2px solid var(--el);outline-offset:2px}
+.cplk.ok{width:auto;padding:0 8px;color:var(--el);border-color:var(--el2);white-space:nowrap}
+.lgl li.flash{animation:lgflash 2.4s ease-out;border-radius:8px}
+@keyframes lgflash{0%,35%{background:var(--el1);box-shadow:0 0 0 6px var(--el1)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.rel{margin-top:20px;border-top:1px solid var(--line);padding-top:4px}
+.rel>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;color:var(--dim);font-size:var(--t3)}
+.rel>summary::-webkit-details-marker{display:none}
+.rel>summary::before{content:"+";width:16px;text-align:center;color:var(--faint)}
+.rel[open]>summary::before{content:"−"}
+.rel>summary b{font-weight:500;font-size:var(--t4);color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.rell{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+.rell li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:baseline}
+.rld{font-variant-numeric:tabular-nums;color:var(--faint)}
+.rlt{color:var(--dim);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rla{color:var(--el);text-decoration:none;white-space:nowrap;font-size:var(--t4)}
+.rla:hover{text-decoration:underline}
+.sb-upcoming{border-color:var(--gold);color:var(--gold)}
+.upc{margin-top:40px}
+.upc>.dh h2{color:var(--gold)}
+.upc .grp{margin-top:16px}
+@media (max-width:720px){
+  .cplk{width:44px;height:44px;margin:-8px -8px -8px 0}
+  .cplk.ok{height:32px;margin:0}
+  .rell li{grid-template-columns:48px minmax(0,1fr)}
+  .rla{grid-column:2;display:inline-flex;align-items:center;min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.lgl li.flash{animation:none;background:var(--el1);box-shadow:0 0 0 6px var(--el1)}}
 </style>
 </head>
 <body>
@@ -513,82 +547,82 @@ const DATA = {
   ],
   // 变更记录：11-16 条目来自 11-14 与 11-16 两版页面数据逐项对比；其余来自运营活动变更记录（墨西哥时间）。只收现行平台活动和厂商活动相关的项
   CHANGES: [
-    {"d": "2026-12-15", "id": "axmas", "tag": "上线", "t": "新上线：2026圣诞点灯（08:42，埃里温 18:42）。集雪花按顺序点亮圣诞树 12 盏灯，每盏消耗 5 片雪花，点亮后自动发放对应奖励；雪花来自 6 个每日任务和 12 天签到（每天 1 片，不需要连续签到）；墨西哥时间 12-15 08:42 起前端可看到，参与时间 12-16 00:00 至 12-27 23:59，领奖截止 12-27；奖励打码 8 倍；领取端 App、H5、PC"},
-    { d: "2026-12-12", id: "a13", tag: "限制", t: "首存优惠终端限制新增总代2、3、4、6、10、18、19：只限 Android 原生 App 和 iOS PWA 领取，PC 和其他终端不能领" },
-    { d: "2026-12-10", id: "vtadadaily", tag: "下线", t: "活动已下线，结束时间为墨西哥时间 23:59（埃里温 12-11 09:59）（通知 23:55，埃里温 12-11 09:55）" },
-    { d: "2026-12-10", id: "a13", tag: "限制", t: "总代5 的首存优惠开启终端限制：只限 Android 原生 App 和 iOS PWA 领取，PC 和其他终端不能领（00:25，埃里温 10:25）" },
-    { d: "2026-12-10", id: "a5", tag: "更新", t: "高级转盘解锁等级由 VIP12 改为 VIP11，三档解锁为 VIP2 / VIP8 / VIP11；三档奖项均由 12 个减为 8 个，奖品和昨日+今日投注、充值要求调整；存款券换成三档专用：Lucky +10% 存款券（最多送 100 MXN）、Super +10% 存款券（最多送 500 MXN）、Mega +15% 存款券（最多送 1,500 MXN）；奖励打码 1 倍，奖池适用游戏不限制（00:04，埃里温 10:04）" },
-    { d: "2026-12-07", id: "a20", tag: "更新", t: "每日任务由 5 项改为 6 项：用户登录 1 次得 1 次、存款次数（累计）1 次得 1 次、有效邀请人数 1 人得 2 次、老虎机投注金额（累计）500 MXN 得 1 次、休闲投注金额（累计）500 MXN 得 1 次、真人视讯投注金额（累计）1,000 MXN 得 1 次；万能卡兑换由 20 张普通卡改为 30 张；第 5 张卡获得概率由 1% 改为 0.5%（08:42，埃里温 18:42）" },
-    { d: "2026-12-01", id: "a13", tag: "限制", t: "总代0 的首存优惠开启终端限制：只限 Android 原生 App 和 iOS PWA 领取，同一台设备只能领一次（09:16，埃里温 19:16）" },
-    { d: "2026-12-01", id: "vtada", tag: "更新", t: "活动时间由 11-13–11-30 改为 12-01 00:00–12-31 23:59（墨西哥时间；结束对应埃里温 2027-01-01 09:59）；适用游戏由全部 TaDa 游戏改为全部 TaDa 老虎机；最低投注由高于 4 / 10 / 45 / 60 改为达到 4 / 6 / 20 / 50；基础奖金由 200 / 1,000 / 10,000 / 50,000 改为 200 / 600 / 20,000 / 100,000（09:56，埃里温 19:56）" },
-    { d: "2026-12-01", id: "a28", tag: "奖励", t: "每日免费旋转由 10 次改为 5 次，单次价值仍为 0.5（07:50，埃里温 17:50）" },
-    { d: "2026-11-29", id: "achest", tag: "新增", t: "上线代理宝箱：按有效邀请人数分 23 档领取，奖励 50–300,000 MXN，墨西哥时间 23:45 上线（埃里温 11-30 09:45）" },
-    { d: "2026-11-26", id: "vtadadaily", tag: "细则", t: "补上 Torneo Diario TADA（TADA日竞标赛）细则：活动期 11-26 至 12-10（墨西哥时间 12-10 23:59:59 结束），每日 00:00–23:59 独立结算，任意 TADA 老虎机真钱投注、每注至少 MX$2，总奖池 MXN 300,000，每日前 50 名按奖金表发现金；无打码要求，发放方式页面未写。与已关闭的 RG 日竞标赛不是同一个活动" },
-    { d: "2026-11-26", id: "vtadadaily", tag: "新增", t: "新增厂商活动 TADA日竞标赛（Betroia × TaDa Gaming）：每日奖池 MXN 20,000，每日取前 50 名，墨西哥时间 00:00 上线（埃里温 10:00）" },
-    { d: "2026-11-25", id: "vpp", tag: "下线", t: "PP Carnaval Navideño（MEGA BOSS – CARNAVAL NAVIDEÑO）于墨西哥时间 23:59 下线（埃里温 11-26 09:59），原定 12-31 结束" },
-    { d: "2026-11-25", id: "vpptn", tag: "下线", t: "PRAGMATIC PLAY - TORNEO NAVIDEÑO（PP 圣诞周竞标赛）于墨西哥时间 23:59 下线（埃里温 11-26 09:59）" },
-    { d: "2026-11-25", id: "a13", tag: "限制", t: "首存活动展示调整：同一台设备上只有第一个注册的用户能看到首存活动，之后在这台设备上注册的用户看不到，换设备也不能参加" },
-    { d: "2026-11-20", id: "a27", tag: "范围", t: "适用游戏改为：体育、老虎机、真人、休闲、自研、LIVE-Game Show 都算流水（彩票不算），只返老虎机" },
-    { d: "2026-11-20", id: "", tag: "范围", t: "适用游戏恢复为体育、老虎机、休闲、自研：新首充活动、新用户日亏损返现、新人七日签到、日亏损返现、VIP 日投注返利、循环七日签到、VIP 月固定工资" },
-    { d: "2026-11-20", id: "a47", tag: "范围", t: "存款券 +20%、+10%、+25%（71871、71894、72310）适用游戏恢复为体育、老虎机、休闲、自研" },
-    { d: "2026-11-20", id: "a16", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a28", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a27", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a25", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a47", tag: "范围", t: "存款券 +20%、+25% 适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a13", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a47", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-20", id: "a94", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
-    { d: "2026-11-19", id: "", tag: "新增", t: "上线新人活动聚合页，只对注册前 3 天的玩家展示，集中列出新首充活动、新用户日亏损返现、新人七日签到和 APP 下载登录奖励。" },
-    { d: "2026-11-19", id: "a47", tag: "奖励", t: "每日奖励调整（01:23），每天的奖励整组换成：第 1 天 +20% 存款券、1 次扭蛋、1 次幸运转盘、5 次免费旋转（每次 0.50 MXN）；第 2 天 +20% 存款券、1 次扭蛋、5.00 MXN 体育投注券、5 次免费旋转；第 3 天 1 次扭蛋、1 次幸运转盘、+20% 存款券、5 次免费旋转；第 4 天和第 6 天 1 次扭蛋、1 次幸运转盘、5 次免费旋转、20.00 MXN 体育投注券；第 5 天 1 次扭蛋、50 VIP 积分、5 次免费旋转、+20% 存款券；第 7 天 2 次扭蛋、10 次免费旋转（每次 0.60 MXN）、20.00 MXN 体育投注券、+25% 存款券（充值 100 起，最多送 150 MXN，15 倍打码）。+10% 存款券不再发" },
-    { d: "2026-11-19", id: "a5", tag: "上限", t: "存款券 +10%、+20% 最多送的金额改为 150 MXN" },
-    { d: "2026-11-19", id: "vpptn", tag: "新增", t: "新增厂商活动 PRAGMATIC PLAY - TORNEO NAVIDEÑO（PP 圣诞周竞标赛）：奖池 $270,000.00，00:00 上线" },
-    { d: "2026-11-19", id: "a26", tag: "限制", t: "本页补上参与限制：同 IP、同设备各限 1" },
-    { d: "2026-11-19", id: "vpp", tag: "新增", t: "本页新增厂商活动区：PP Carnaval Navideño、TADA JACKPOT，由厂商出资和审核，不计入平台活动数" },
-    { d: "2026-11-19", id: "a47", tag: "范围", t: "存款券 +20%、+10% 适用游戏由不限游戏改为只限体育、老虎机、休闲、自研" },
-    { d: "2026-11-18", id: "a13", tag: "范围", t: "适用游戏由不限制改为只限体育、老虎机、休闲、自研（07:16）" },
-    { d: "2026-11-18", id: "a47", tag: "范围", t: "适用游戏由不限制改为只限体育、老虎机、休闲、自研（07:16）" },
-    { d: "2026-11-18", id: "a94", tag: "范围", t: "适用游戏由不限制改为只限体育、老虎机、休闲、自研（07:16）" },
-    { d: "2026-11-18", id: "a13", tag: "限制", t: "同 IP 参与数量限制、同设备参与限制由 0 改为 1（05:25）" },
-    { d: "2026-11-18", id: "a47", tag: "限制", t: "同 IP 参与数量限制、同设备参与限制由 0 改为 1（05:25）" },
-    { d: "2026-11-18", id: "a94", tag: "限制", t: "同 IP 参与数量限制、同设备参与限制由 0 改为 1（05:25）" },
-    { d: "2026-11-17", id: "a16", tag: "奖励", t: "日亏损返现昨日亏损 100 档返现由 5.00 改为 7.00 MXN（09:50）" },
-    { d: "2026-11-16", id: "a28", tag: "奖励", t: "删除体育投注奖励，第 1–7 天每天只发 10 次免费旋转（09:05）" },
-    { d: "2026-11-16", id: "a603", tag: "新增", t: "本页新增团队代理：团队等级 0–5，一级返佣 0.15%–1.20%，奖励打码 5 倍" },
-    { d: "2026-11-16", id: "a605", tag: "新增", t: "本页新增双向邀请佣金：邀请人 100.00 MXN（打码 8 倍，每天最多 10 次），被邀请人 50.00 MXN（打码 10 倍）" },
-    { d: "2026-11-16", id: "aodds", tag: "新增", t: "本页新增体育赔率提升：串关 +50%，指定投注 +5%" },
-    { d: "2026-11-16", id: "a28", tag: "奖励", t: "奖励由「第 1 天免费旋转，第 2–7 天体育免费投注券」改为第 1–7 天每天 10 次免费旋转（每次 0.50 MXN）和 1 份 Apuesta Deportiva ×10" },
-    { d: "2026-11-16", id: "a47", tag: "打码", t: "存款券打码由 10 倍改为 15 倍" },
-    { d: "2026-11-16", id: "a5", tag: "门槛", t: "Super、Mega 转盘的「2 次扭蛋」由无条件改为投注 ≥ 200 MXN" },
-    { d: "2026-11-16", id: "a27", tag: "门槛", t: "新增门槛：昨日有效投注 ≥ 50 MXN；每级新增最高领取额 1.00–10,000.00 MXN" },
-    { d: "2026-11-16", id: "a76", tag: "范围", t: "适用游戏由「不限游戏」改为「体育」" },
-    { d: "2026-11-10", id: "a13", tag: "打码", t: "调整各档奖励上限；打码由统一 20 倍改为按档位 20 / 25 / 30 倍（07:29）" },
-    { d: "2026-11-10", id: "a94", tag: "上线", t: "活动开启（01:19）" },
-    { d: "2026-11-09", id: "a47", tag: "上线", t: "活动开启（10:01）" },
-    { d: "2026-11-09", id: "a20", tag: "任务", t: "每日任务改为：当日存款 1 次、当日存款 2 次、累计投注 100 / 500 / 1,000 MXN" },
-    { d: "2026-11-07", id: "", tag: "范围", t: "所有活动的奖金流水适用游戏，由只限体育、老虎机改为不限制游戏。" },
-    { d: "2026-11-07", id: "a26", tag: "打码", t: "奖励打码由 8 倍改为 1 倍" },
-    { d: "2026-11-06", id: "a605", tag: "奖励", t: "邀请人奖励调为 100.00 MXN，打码 8 倍；被邀请人奖励调为 50.00 MXN，打码 10 倍" },
-    { d: "2026-11-06", id: "a603", tag: "奖励", t: "各团队等级返佣比例下调，现行比例见明细" },
-    { d: "2026-11-06", id: "a94", tag: "下线", t: "新用户日亏损返现、新人转盘、7 天新手任务、幸运翻卡关闭。新用户日亏损返现后于 11-10 再次开启。" },
-    { d: "2026-11-03", id: "", tag: "下线", t: "亡灵节活动、连续充值关闭。日亏损返现和双向邀请佣金在活动期间的加码，改回原来的数值。" },
-    { d: "2026-11-03", id: "a13", tag: "上线", t: "活动开启（00:00）。" },
-    { d: "2026-11-02", id: "", tag: "下线", t: "老虎机日竞标赛、老虎机周竞标赛、投充比救济金关闭（01:20）。" },
-    { d: "2026-11-02", id: "", tag: "下线", t: "RG 日竞标赛关闭（01:00）。" },
-    { d: "2026-10-31", id: "", tag: "新增", t: "上线亡灵节主题活动，活动期为墨西哥时间 10 月 31 日 00:00 至 11 月 2 日 23:59:59。可通过弹窗、浮窗和侧面菜单进入，页内包括连续充值、双向邀请佣金、日亏损返现和循环七日签到。期间双向邀请佣金为邀请人 150 MXN、被邀请人 80 MXN，日亏损返现奖励加倍；上述加码已于 11-03 改回。" },
-    { d: "2026-10-31", id: "", tag: "新增", t: "上线连续充值活动。" },
-    { d: "2026-10-31", id: "a13", tag: "下线", t: "活动关闭，后于 11-03 再次开启。" },
-    { d: "2026-10-31", id: "a28", tag: "上线", t: "活动开启（00:00）。" },
-    { d: "2026-10-31", id: "a47", tag: "下线", t: "活动关闭，后于 11-09 再次开启。" },
-    { d: "2026-10-24", id: "a26", tag: "限制", t: "开启同 IP、同设备参与限制，各限 1。" },
-    { d: "2026-10-24", id: "", tag: "限制", t: "新人转盘开启同设备参与限制，限 1。" },
-    { d: "2026-10-07", id: "a47", tag: "奖励", t: "第 1 天签到新增 +20% 存款券，不再发放 50 VIP 积分。" },
-    { d: "2026-10-06", id: "a47", tag: "奖励", t: "第 2 天签到新增 +20% 存款券，不再发放 50 VIP 积分。" },
-    { d: "2026-10-05", id: "a605", tag: "门槛", t: "被邀请人需完成 KYC 认证。" },
-    { d: "2026-10-03", id: "a47", tag: "奖励", t: "不再发放老虎机免费旋转和存款券。" },
-    { d: "2026-10-01", id: "a47", tag: "门槛", t: "增加充值要求：10 MXN。" },
-    { d: "2026-09-28", id: "aodds", tag: "上线", t: "活动上线。" },
-    { d: "2026-09-21", id: "a605", tag: "门槛", t: "有效邀请增加最低充值 50 MXN 的要求。" }
+    { k: "20261215-01", "d": "2026-12-15", "id": "axmas", "tag": "上线", "t": "新上线：2026圣诞点灯（08:42，埃里温 18:42）。集雪花按顺序点亮圣诞树 12 盏灯，每盏消耗 5 片雪花，点亮后自动发放对应奖励；雪花来自 6 个每日任务和 12 天签到（每天 1 片，不需要连续签到）；墨西哥时间 12-15 08:42 起前端可看到，参与时间 12-16 00:00 至 12-27 23:59，领奖截止 12-27；奖励打码 8 倍；领取端 App、H5、PC"},
+    { k: "20261212-01", d: "2026-12-12", id: "a13", tag: "限制", t: "首存优惠终端限制新增总代2、3、4、6、10、18、19：只限 Android 原生 App 和 iOS PWA 领取，PC 和其他终端不能领" },
+    { k: "20261210-01", d: "2026-12-10", id: "vtadadaily", tag: "下线", t: "活动已下线，结束时间为墨西哥时间 23:59（埃里温 12-11 09:59）（通知 23:55，埃里温 12-11 09:55）" },
+    { k: "20261210-02", d: "2026-12-10", id: "a13", tag: "限制", t: "总代5 的首存优惠开启终端限制：只限 Android 原生 App 和 iOS PWA 领取，PC 和其他终端不能领（00:25，埃里温 10:25）" },
+    { k: "20261210-03", d: "2026-12-10", id: "a5", tag: "更新", t: "高级转盘解锁等级由 VIP12 改为 VIP11，三档解锁为 VIP2 / VIP8 / VIP11；三档奖项均由 12 个减为 8 个，奖品和昨日+今日投注、充值要求调整；存款券换成三档专用：Lucky +10% 存款券（最多送 100 MXN）、Super +10% 存款券（最多送 500 MXN）、Mega +15% 存款券（最多送 1,500 MXN）；奖励打码 1 倍，奖池适用游戏不限制（00:04，埃里温 10:04）" },
+    { k: "20261207-01", d: "2026-12-07", id: "a20", tag: "更新", t: "每日任务由 5 项改为 6 项：用户登录 1 次得 1 次、存款次数（累计）1 次得 1 次、有效邀请人数 1 人得 2 次、老虎机投注金额（累计）500 MXN 得 1 次、休闲投注金额（累计）500 MXN 得 1 次、真人视讯投注金额（累计）1,000 MXN 得 1 次；万能卡兑换由 20 张普通卡改为 30 张；第 5 张卡获得概率由 1% 改为 0.5%（08:42，埃里温 18:42）" },
+    { k: "20261201-01", d: "2026-12-01", id: "a13", tag: "限制", t: "总代0 的首存优惠开启终端限制：只限 Android 原生 App 和 iOS PWA 领取，同一台设备只能领一次（09:16，埃里温 19:16）" },
+    { k: "20261201-02", d: "2026-12-01", id: "vtada", tag: "更新", t: "活动时间由 11-13–11-30 改为 12-01 00:00–12-31 23:59（墨西哥时间；结束对应埃里温 2027-01-01 09:59）；适用游戏由全部 TaDa 游戏改为全部 TaDa 老虎机；最低投注由高于 4 / 10 / 45 / 60 改为达到 4 / 6 / 20 / 50；基础奖金由 200 / 1,000 / 10,000 / 50,000 改为 200 / 600 / 20,000 / 100,000（09:56，埃里温 19:56）" },
+    { k: "20261201-03", d: "2026-12-01", id: "a28", tag: "奖励", t: "每日免费旋转由 10 次改为 5 次，单次价值仍为 0.5（07:50，埃里温 17:50）" },
+    { k: "20261129-01", d: "2026-11-29", id: "achest", tag: "新增", t: "上线代理宝箱：按有效邀请人数分 23 档领取，奖励 50–300,000 MXN，墨西哥时间 23:45 上线（埃里温 11-30 09:45）" },
+    { k: "20261126-01", d: "2026-11-26", id: "vtadadaily", tag: "细则", t: "补上 Torneo Diario TADA（TADA日竞标赛）细则：活动期 11-26 至 12-10（墨西哥时间 12-10 23:59:59 结束），每日 00:00–23:59 独立结算，任意 TADA 老虎机真钱投注、每注至少 MX$2，总奖池 MXN 300,000，每日前 50 名按奖金表发现金；无打码要求，发放方式页面未写。与已关闭的 RG 日竞标赛不是同一个活动" },
+    { k: "20261126-02", d: "2026-11-26", id: "vtadadaily", tag: "新增", t: "新增厂商活动 TADA日竞标赛（Betroia × TaDa Gaming）：每日奖池 MXN 20,000，每日取前 50 名，墨西哥时间 00:00 上线（埃里温 10:00）" },
+    { k: "20261125-01", d: "2026-11-25", id: "vpp", tag: "下线", t: "PP Carnaval Navideño（MEGA BOSS – CARNAVAL NAVIDEÑO）于墨西哥时间 23:59 下线（埃里温 11-26 09:59），原定 12-31 结束" },
+    { k: "20261125-02", d: "2026-11-25", id: "vpptn", tag: "下线", t: "PRAGMATIC PLAY - TORNEO NAVIDEÑO（PP 圣诞周竞标赛）于墨西哥时间 23:59 下线（埃里温 11-26 09:59）" },
+    { k: "20261125-03", d: "2026-11-25", id: "a13", tag: "限制", t: "首存活动展示调整：同一台设备上只有第一个注册的用户能看到首存活动，之后在这台设备上注册的用户看不到，换设备也不能参加" },
+    { k: "20261120-01", d: "2026-11-20", id: "a27", tag: "范围", t: "适用游戏改为：体育、老虎机、真人、休闲、自研、LIVE-Game Show 都算流水（彩票不算），只返老虎机" },
+    { k: "20261120-02", ids: ["a13", "a94", "a47", "a16", "a27", "a28", "a25"], d: "2026-11-20", id: "", tag: "范围", t: "适用游戏恢复为体育、老虎机、休闲、自研：新首充活动、新用户日亏损返现、新人七日签到、日亏损返现、VIP 日投注返利、循环七日签到、VIP 月固定工资" },
+    { k: "20261120-03", d: "2026-11-20", id: "a47", tag: "范围", t: "存款券 +20%、+10%、+25%（71871、71894、72310）适用游戏恢复为体育、老虎机、休闲、自研" },
+    { k: "20261120-04", d: "2026-11-20", id: "a16", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-05", d: "2026-11-20", id: "a28", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-06", d: "2026-11-20", id: "a27", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-07", d: "2026-11-20", id: "a25", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-08", d: "2026-11-20", id: "a47", tag: "范围", t: "存款券 +20%、+25% 适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-09", d: "2026-11-20", id: "a13", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-10", d: "2026-11-20", id: "a47", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261120-11", d: "2026-11-20", id: "a94", tag: "范围", t: "适用游戏调整：只限体育、老虎机、自研（临时排除休闲，当天已恢复）" },
+    { k: "20261119-01", ids: ["a13", "a94", "a47", "a26"], d: "2026-11-19", id: "", tag: "新增", t: "上线新人活动聚合页，只对注册前 3 天的玩家展示，集中列出新首充活动、新用户日亏损返现、新人七日签到和 APP 下载登录奖励。" },
+    { k: "20261119-02", d: "2026-11-19", id: "a47", tag: "奖励", t: "每日奖励调整（01:23），每天的奖励整组换成：第 1 天 +20% 存款券、1 次扭蛋、1 次幸运转盘、5 次免费旋转（每次 0.50 MXN）；第 2 天 +20% 存款券、1 次扭蛋、5.00 MXN 体育投注券、5 次免费旋转；第 3 天 1 次扭蛋、1 次幸运转盘、+20% 存款券、5 次免费旋转；第 4 天和第 6 天 1 次扭蛋、1 次幸运转盘、5 次免费旋转、20.00 MXN 体育投注券；第 5 天 1 次扭蛋、50 VIP 积分、5 次免费旋转、+20% 存款券；第 7 天 2 次扭蛋、10 次免费旋转（每次 0.60 MXN）、20.00 MXN 体育投注券、+25% 存款券（充值 100 起，最多送 150 MXN，15 倍打码）。+10% 存款券不再发" },
+    { k: "20261119-03", d: "2026-11-19", id: "a5", tag: "上限", t: "存款券 +10%、+20% 最多送的金额改为 150 MXN" },
+    { k: "20261119-04", d: "2026-11-19", id: "vpptn", tag: "新增", t: "新增厂商活动 PRAGMATIC PLAY - TORNEO NAVIDEÑO（PP 圣诞周竞标赛）：奖池 $270,000.00，00:00 上线" },
+    { k: "20261119-05", d: "2026-11-19", id: "a26", tag: "限制", t: "本页补上参与限制：同 IP、同设备各限 1" },
+    { k: "20261119-06", d: "2026-11-19", id: "vpp", tag: "新增", t: "本页新增厂商活动区：PP Carnaval Navideño、TADA JACKPOT，由厂商出资和审核，不计入平台活动数" },
+    { k: "20261119-07", d: "2026-11-19", id: "a47", tag: "范围", t: "存款券 +20%、+10% 适用游戏由不限游戏改为只限体育、老虎机、休闲、自研" },
+    { k: "20261118-01", d: "2026-11-18", id: "a13", tag: "范围", t: "适用游戏由不限制改为只限体育、老虎机、休闲、自研（07:16）" },
+    { k: "20261118-02", d: "2026-11-18", id: "a47", tag: "范围", t: "适用游戏由不限制改为只限体育、老虎机、休闲、自研（07:16）" },
+    { k: "20261118-03", d: "2026-11-18", id: "a94", tag: "范围", t: "适用游戏由不限制改为只限体育、老虎机、休闲、自研（07:16）" },
+    { k: "20261118-04", d: "2026-11-18", id: "a13", tag: "限制", t: "同 IP 参与数量限制、同设备参与限制由 0 改为 1（05:25）" },
+    { k: "20261118-05", d: "2026-11-18", id: "a47", tag: "限制", t: "同 IP 参与数量限制、同设备参与限制由 0 改为 1（05:25）" },
+    { k: "20261118-06", d: "2026-11-18", id: "a94", tag: "限制", t: "同 IP 参与数量限制、同设备参与限制由 0 改为 1（05:25）" },
+    { k: "20261117-01", d: "2026-11-17", id: "a16", tag: "奖励", t: "日亏损返现昨日亏损 100 档返现由 5.00 改为 7.00 MXN（09:50）" },
+    { k: "20261116-01", d: "2026-11-16", id: "a28", tag: "奖励", t: "删除体育投注奖励，第 1–7 天每天只发 10 次免费旋转（09:05）" },
+    { k: "20261116-02", d: "2026-11-16", id: "a603", tag: "新增", t: "本页新增团队代理：团队等级 0–5，一级返佣 0.15%–1.20%，奖励打码 5 倍" },
+    { k: "20261116-03", d: "2026-11-16", id: "a605", tag: "新增", t: "本页新增双向邀请佣金：邀请人 100.00 MXN（打码 8 倍，每天最多 10 次），被邀请人 50.00 MXN（打码 10 倍）" },
+    { k: "20261116-04", d: "2026-11-16", id: "aodds", tag: "新增", t: "本页新增体育赔率提升：串关 +50%，指定投注 +5%" },
+    { k: "20261116-05", d: "2026-11-16", id: "a28", tag: "奖励", t: "奖励由「第 1 天免费旋转，第 2–7 天体育免费投注券」改为第 1–7 天每天 10 次免费旋转（每次 0.50 MXN）和 1 份 Apuesta Deportiva ×10" },
+    { k: "20261116-06", d: "2026-11-16", id: "a47", tag: "打码", t: "存款券打码由 10 倍改为 15 倍" },
+    { k: "20261116-07", d: "2026-11-16", id: "a5", tag: "门槛", t: "Super、Mega 转盘的「2 次扭蛋」由无条件改为投注 ≥ 200 MXN" },
+    { k: "20261116-08", d: "2026-11-16", id: "a27", tag: "门槛", t: "新增门槛：昨日有效投注 ≥ 50 MXN；每级新增最高领取额 1.00–10,000.00 MXN" },
+    { k: "20261116-09", d: "2026-11-16", id: "a76", tag: "范围", t: "适用游戏由「不限游戏」改为「体育」" },
+    { k: "20261110-01", d: "2026-11-10", id: "a13", tag: "打码", t: "调整各档奖励上限；打码由统一 20 倍改为按档位 20 / 25 / 30 倍（07:29）" },
+    { k: "20261110-02", d: "2026-11-10", id: "a94", tag: "上线", t: "活动开启（01:19）" },
+    { k: "20261109-01", d: "2026-11-09", id: "a47", tag: "上线", t: "活动开启（10:01）" },
+    { k: "20261109-02", d: "2026-11-09", id: "a20", tag: "任务", t: "每日任务改为：当日存款 1 次、当日存款 2 次、累计投注 100 / 500 / 1,000 MXN" },
+    { k: "20261107-01", d: "2026-11-07", id: "", tag: "范围", t: "所有活动的奖金流水适用游戏，由只限体育、老虎机改为不限制游戏。" },
+    { k: "20261107-02", d: "2026-11-07", id: "a26", tag: "打码", t: "奖励打码由 8 倍改为 1 倍" },
+    { k: "20261106-01", d: "2026-11-06", id: "a605", tag: "奖励", t: "邀请人奖励调为 100.00 MXN，打码 8 倍；被邀请人奖励调为 50.00 MXN，打码 10 倍" },
+    { k: "20261106-02", d: "2026-11-06", id: "a603", tag: "奖励", t: "各团队等级返佣比例下调，现行比例见明细" },
+    { k: "20261106-03", d: "2026-11-06", id: "a94", tag: "下线", t: "新用户日亏损返现、新人转盘、7 天新手任务、幸运翻卡关闭。新用户日亏损返现后于 11-10 再次开启。" },
+    { k: "20261103-01", ids: ["a16", "a605"], d: "2026-11-03", id: "", tag: "下线", t: "亡灵节活动、连续充值关闭。日亏损返现和双向邀请佣金在活动期间的加码，改回原来的数值。" },
+    { k: "20261103-02", d: "2026-11-03", id: "a13", tag: "上线", t: "活动开启（00:00）。" },
+    { k: "20261102-01", d: "2026-11-02", id: "", tag: "下线", t: "老虎机日竞标赛、老虎机周竞标赛、投充比救济金关闭（01:20）。" },
+    { k: "20261102-02", d: "2026-11-02", id: "", tag: "下线", t: "RG 日竞标赛关闭（01:00）。" },
+    { k: "20261031-01", ids: ["a16", "a605"], d: "2026-10-31", id: "", tag: "新增", t: "上线亡灵节主题活动，活动期为墨西哥时间 10 月 31 日 00:00 至 11 月 2 日 23:59:59。可通过弹窗、浮窗和侧面菜单进入，页内包括连续充值、双向邀请佣金、日亏损返现和循环七日签到。期间双向邀请佣金为邀请人 150 MXN、被邀请人 80 MXN，日亏损返现奖励加倍；上述加码已于 11-03 改回。" },
+    { k: "20261031-02", d: "2026-10-31", id: "", tag: "新增", t: "上线连续充值活动。" },
+    { k: "20261031-03", d: "2026-10-31", id: "a13", tag: "下线", t: "活动关闭，后于 11-03 再次开启。" },
+    { k: "20261031-04", d: "2026-10-31", id: "a28", tag: "上线", t: "活动开启（00:00）。" },
+    { k: "20261031-05", d: "2026-10-31", id: "a47", tag: "下线", t: "活动关闭，后于 11-09 再次开启。" },
+    { k: "20261024-01", d: "2026-10-24", id: "a26", tag: "限制", t: "开启同 IP、同设备参与限制，各限 1。" },
+    { k: "20261024-02", d: "2026-10-24", id: "", tag: "限制", t: "新人转盘开启同设备参与限制，限 1。" },
+    { k: "20261007-01", d: "2026-10-07", id: "a47", tag: "奖励", t: "第 1 天签到新增 +20% 存款券，不再发放 50 VIP 积分。" },
+    { k: "20261006-01", d: "2026-10-06", id: "a47", tag: "奖励", t: "第 2 天签到新增 +20% 存款券，不再发放 50 VIP 积分。" },
+    { k: "20261005-01", d: "2026-10-05", id: "a605", tag: "门槛", t: "被邀请人需完成 KYC 认证。" },
+    { k: "20261003-01", d: "2026-10-03", id: "a47", tag: "奖励", t: "不再发放老虎机免费旋转和存款券。" },
+    { k: "20261001-01", d: "2026-10-01", id: "a47", tag: "门槛", t: "增加充值要求：10 MXN。" },
+    { k: "20260928-01", d: "2026-09-28", id: "aodds", tag: "上线", t: "活动上线。" },
+    { k: "20260921-01", d: "2026-09-21", id: "a605", tag: "门槛", t: "有效邀请增加最低充值 50 MXN 的要求。" }
   ],
   // r9：明细表格里原来写死在 TABLES 里的行，搬到这里，改数字只改 DATA。{C20} / {C25} = 上面的 COUPON_47_20 / COUPON_47_25 文字
   TABLE_ROWS: {
@@ -621,6 +655,7 @@ const DATA = {
   STATUSES: [
     { id: "long", name: "长期" },
     { id: "limited", name: "限时" },
+    { id: "upcoming", name: "待上线" },
     { id: "ended", name: "已下线" },
   ],
   // r9：搜索别名（只用于搜索，不在页面上显示）；西语、英文写法忽略大小写和重音
@@ -797,10 +832,18 @@ const idchip = (id) => { const n = String(id).replace(/^a/, ""); return /^\d+$/.
 const cell = (v, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + (v == null ? '<span class="na">—</span>' : v === D.PAGE_RULE ? '<span class="pr">' + esc(v) + '</span>' : esc(v)) + '</td>';
 const visible = () => OV.filter((o) => (!S.f.length || S.f.includes(o.a.gid)) && (!S.q.trim() || o.a.heading.toLowerCase().includes(S.q.trim().toLowerCase())));
 
+const CPICON = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3"/><path d="M9 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1"/><path d="M7 11.5l-1 1A2.5 2.5 0 012.5 9l1-1"/></svg>';
+const cpBtn = (k) => '<button type="button" class="cplk" data-act="copylink" data-v="' + k + '" aria-label="复制这条记录的链接" title="复制这条记录的链接">' + CPICON + '</button>';
+const relIds = (c) => c.ids || (c.id ? [c.id] : []);
+function relBlock(id) {
+  const rs = CHANGES.filter((c) => relIds(c).includes(id)); if (!rs.length) return "";
+  return '<details class="rel" data-rel="' + id + '"' + (S.relOpen.has(id) ? " open" : "") + '><summary>相关变更<b>' + rs.length + '</b></summary><ul class="rell">' +
+    rs.map((c) => '<li><span class="rld">' + esc(c.d.slice(5)) + '</span><span class="rlt">' + esc(c.t) + '</span><a class="rla" href="#e-' + c.k + '" data-act="gotolog" data-v="' + c.k + '">查看记录</a></li>').join("") + '</ul></details>';
+}
 function detail(a) {
   const lead = a.blocks[0] && a.blocks[0][0] === "text" ? a.blocks[0][1] : "";
   const rest = lead ? a.blocks.slice(1) : a.blocks;
-  return '<div class="detail" data-id="' + a.id + '">' + (lead ? '<p class="lead">' + esc(lead) + '</p>' : '') + rest.map(block).join("") + '</div>';
+  return '<div class="detail" data-id="' + a.id + '">' + (lead ? '<p class="lead">' + esc(lead) + '</p>' : '') + rest.map(block).join("") + relBlock(a.id) + '</div>';
 }
 function ovTable(rows) {
   if (!rows.length) return '<div class="empty">没有符合条件的活动。</div>';
@@ -830,12 +873,12 @@ function changelog() {
   const days = [...new Set(CHANGES.map((c) => c.d))];
   return '<section class="card" id="log"><div class="ch"><h2>变更记录</h2><p>共 ' + CHANGES.length + ' 条，最近在前。11-16 条目按页面前后两版数据逐项对比；更早条目来自运营活动变更记录，时间为墨西哥时间。</p></div>' +
     days.map((d) => '<div class="logd"><div class="lgd">' + esc(d) + '</div><ul class="lgl">' + CHANGES.filter((c) => c.d === d).map((c) =>
-      '<li><span class="lga">' + (c.id ? '<a href="#' + c.id + '" data-act="goto" data-v="' + c.id + '">' + esc(actName(c.id)) + '</a>' : esc(actName(c.id))) + '</span><span class="lgt">' + esc(c.t) + '</span><span class="tg">' + esc(c.tag) + '</span></li>').join("") + '</ul></div>').join("") + '</section>';
+      '<li id="e-' + c.k + '"><span class="lga">' + (c.id ? '<a href="#' + c.id + '" data-act="goto" data-v="' + c.id + '">' + esc(actName(c.id)) + '</a>' : esc(actName(c.id))) + '</span><span class="lgt">' + esc(c.t) + '</span><span class="tgw"><span class="tg">' + esc(c.tag) + '</span>' + cpBtn(c.k) + '</span></li>').join("") + '</ul></div>').join("") + '</section>';
 }
 
 /* ============ 活动目录（方向 A）渲染 ============ */
 // 方向 A 完整版：只读上方 DATA 与派生（OV / CHANGES / detail / vipTool / changelog），不新增数字或活动文案
-S.g = "g1"; S.q = ""; S.open = new Set(); S.st = "all"; S.archOpen = false; let archForced = false;
+S.g = "g1"; S.q = ""; S.open = new Set(); S.relOpen = new Set(); S.st = "all"; S.archOpen = false; let archForced = false;
 const N = ACTS.filter((a) => a.gid !== "g5").length, NV = ACTS.length - N, NA = ACTS.length;
 const U9 = D.UI_TEXT;
 // r9：搜索归一化——忽略大小写、重音（depósito = deposito）、全角字符
@@ -857,10 +900,12 @@ const matchSt = (a) => S.st === "all" || statusOf(a) === S.st;
 // 搜索时跨全部类别（与 r8 一致）；不搜索时按所选类别
 const crossCat = () => searching();
 const groupsShown = () => crossCat() || S.g === "all" ? D.groups : D.groups.filter((g) => g.id === S.g);
-const rowsOf = (g, ended) => OV.filter((o) => o.a.gid === g.id && matchQ(o.a) && matchSt(o.a) && (ended ? statusOf(o.a) === "ended" : statusOf(o.a) !== "ended"));
+const kindOk = (a, mode) => { const st = statusOf(a); return mode === "up" ? st === "upcoming" : mode ? st === "ended" : st !== "ended" && st !== "upcoming"; };
+const rowsOf = (g, mode) => OV.filter((o) => o.a.gid === g.id && matchQ(o.a) && matchSt(o.a) && kindOk(o.a, mode));
 const liveRows = () => groupsShown().flatMap((g) => rowsOf(g, false));
+const upRows = () => groupsShown().flatMap((g) => rowsOf(g, "up"));
 const endedRows = () => groupsShown().flatMap((g) => rowsOf(g, true));
-const allRows = () => liveRows().concat(endedRows());
+const allRows = () => liveRows().concat(upRows(), endedRows());
 function row(o) {
   const op = S.open.has(o.a.id), st = statusOf(o.a);
   return '<li class="it' + (op ? ' on' : '') + '" id="' + o.a.id + '"><button class="ib" data-act="open" data-v="' + o.a.id + '" aria-expanded="' + op + '" aria-controls="d-' + o.a.id + '">' +
@@ -874,12 +919,12 @@ function row(o) {
 }
 function group(g, ended) {
   const rs = rowsOf(g, ended); if (!rs.length) return "";
-  return '<section class="grp" id="grp-' + g.id + (ended ? '-ended' : '') + '"><div class="dh"><h2>' + esc(g.name) + '<span class="gc">' + rs.length + '</span></h2><p>' + esc(g.lead) + '</p></div><ul class="list">' + rs.map(row).join("") + '</ul>' +
+  return '<section class="grp" id="grp-' + g.id + (ended === "up" ? '-up' : ended ? '-ended' : '') + '"><div class="dh"><h2>' + esc(g.name) + '<span class="gc">' + rs.length + '</span></h2><p>' + esc(g.lead) + '</p></div><ul class="list">' + rs.map(row).join("") + '</ul>' +
     (g.id === "g3" && !searching() && !ended ? vipTool() : '') + '</section>';
 }
 function statusBar() {
   const base = OV.filter((o) => matchQ(o.a));
-  const opts = [{ id: "all", name: U9.all }].concat(D.STATUSES);
+  const opts = [{ id: "all", name: U9.all }].concat(D.STATUSES.filter((s) => s.id !== "upcoming" || base.some((o) => statusOf(o.a) === "upcoming")));
   return '<div class="flt"><div class="fltg" role="group" aria-label="按状态筛选"><span class="fltl">' + esc(U9.statusLabel) + '</span>' + opts.map((s) => {
     const n = s.id === "all" ? base.length : base.filter((o) => statusOf(o.a) === s.id).length;
     return '<button class="fchip" data-act="st" data-v="' + s.id + '" aria-pressed="' + (S.st === s.id) + '">' + esc(s.name) + ' <b>' + n + '</b></button>';
@@ -894,13 +939,14 @@ function render() {
   const doors = [{ id: "all", name: "全部", acts: ACTS }].concat(D.groups.map((g) => ({ id: g.id, name: g.name, acts: ACTS.filter((a) => a.gid === g.id) })));
   h += '<nav class="doors" id="activities" aria-label="按类型浏览">' + doors.map((x) => '<button class="door' + (x.id === "all" ? ' d-all' : x.id === "g5" ? ' d-vendor' : '') + '" data-act="g" data-v="' + x.id + '" aria-pressed="' + (!crossCat() && x.id === S.g) + '">' +
     '<span class="dc">' + x.acts.filter(inScope).length + '</span><span class="dn">' + esc(x.name) + '</span><span class="dl">' + (x.id === "all" ? D.groups.map((g) => esc(g.name)) : x.acts.filter(inScope).map((a) => esc(a.heading))).join(' / ') + '</span></button>').join("") + '</nav>';
-  const live = liveRows(), ended = endedRows(), rows = live.concat(ended);
+  const live = liveRows(), up = upRows(), ended = endedRows(), rows = live.concat(up, ended);
   const allOpen = rows.length && rows.every((o) => S.open.has(o.a.id));
   h += '<div class="tool"><label class="srch"><span>搜索</span><input id="q" type="search" placeholder="' + esc(U9.searchPlaceholder) + '" value="' + esc(S.q) + '" autocomplete="off" aria-label="搜索活动"></label>' +
     '<button class="btn" data-act="all" data-v="' + (allOpen ? "0" : "1") + '"' + (rows.length ? '' : ' disabled') + '>' + (allOpen ? "全部收起" : "全部展开") + '</button>' +
     '<span class="cnt" role="status" aria-live="polite">' + (searching() || S.st !== "all" ? '找到 ' : '') + rows.length + ' / ' + NA + ' 条</span></div>';
   h += statusBar();
   let dir = live.length ? groupsShown().map((g) => group(g, false)).join("") : "";
+  if (up.length) dir += '<section class="upc" id="upcoming"><div class="dh"><h2>待上线<span class="gc">' + up.length + '</span></h2><p>已定好上线时间、还没开始的活动。</p></div>' + groupsShown().map((g) => group(g, "up")).join("") + '</section>';
   if (ended.length) {
     const open = S.archOpen || searching() || S.st === "ended";
     archForced = searching() || S.st === "ended";
@@ -918,14 +964,30 @@ function render() {
   if (q) { const el = document.getElementById("q"); el.focus(); el.setSelectionRange(q[0], q[1]); }
   syncNav();
 }
+let flashT = 0;
+function gotoLog(k) {
+  const el = document.getElementById("e-" + k); if (!el) return false;
+  document.querySelectorAll(".lgl li.flash").forEach((x) => x.classList.remove("flash"));
+  void el.offsetWidth; el.classList.add("flash");
+  clearTimeout(flashT); flashT = setTimeout(() => el.classList.remove("flash"), 2600);
+  el.scrollIntoView({ behavior: "smooth", block: "start" }); return true;
+}
+function copyLink(btn, k) {
+  const url = location.href.split("#")[0] + "#e-" + k;
+  const done = () => { btn.classList.add("ok"); btn.textContent = "已复制"; setTimeout(() => { btn.classList.remove("ok"); btn.innerHTML = CPICON; }, 1600); };
+  const fb = () => { const x = document.createElement("textarea"); x.value = url; x.setAttribute("readonly", ""); x.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(x); x.select(); try { document.execCommand("copy"); } catch (err) {} x.remove(); done(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
+}
 function openTo(id) { const a = ACTS.find((x) => x.id === id); if (!a) return; S.q = ""; S.st = "all"; if (S.g !== "all") S.g = a.gid; if (statusOf(a) === "ended") S.archOpen = true; S.open.add(id); render(); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-document.addEventListener("toggle", (e) => { if (!e.target.matches) return; if (e.target.matches("details.note")) S.noteOpen = e.target.open; if (e.target.matches("details.arch") && !archForced) S.archOpen = e.target.open; }, true);
+document.addEventListener("toggle", (e) => { if (!e.target.matches) return; if (e.target.matches("details.note")) S.noteOpen = e.target.open; if (e.target.matches("details.arch") && !archForced) S.archOpen = e.target.open; if (e.target.matches("details.rel")) { const rid = e.target.dataset.rel; if (e.target.open) S.relOpen.add(rid); else S.relOpen.delete(rid); } }, true);
 document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; render(); } });
 document.addEventListener("click", (e) => {
   const tb = e.target.closest("#topbtn"); if (tb) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("[data-act]"); if (!el) return;
   const a = el.dataset.act, v = el.dataset.v, y = window.scrollY;
   if (a === "goto") { e.preventDefault(); openTo(v); return; }
+  if (a === "copylink") { e.preventDefault(); copyLink(el, v); return; }
+  if (a === "gotolog") { e.preventDefault(); history.replaceState(null, "", "#e-" + v); gotoLog(v); return; }
   if (a === "g") { S.g = v; S.q = ""; }
   else if (a === "st") { S.st = v; S.g = "all"; }
   else if (a === "clear") { S.q = ""; S.st = "all"; S.g = "all"; }
@@ -955,6 +1017,9 @@ window.addEventListener("scroll", syncNav, { passive: true });
 window.addEventListener("resize", syncNav);
 if (location.hash && ACTS.some((a) => "#" + a.id === location.hash)) { const a = ACTS.find((x) => "#" + x.id === location.hash); S.g = a.gid; if (statusOf(a) === "ended") S.archOpen = true; S.open.add(a.id); }
 render();
+const hashLog = () => { const m = /^#e-(.+)$/.exec(location.hash); if (m) gotoLog(decodeURIComponent(m[1])); };
+window.addEventListener("hashchange", hashLog);
+if (/^#e-/.test(location.hash)) (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(hashLog);
 
 </script>
 </body>
