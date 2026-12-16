@@ -801,7 +801,7 @@ function copyLink(btn, k) {
 }
 function logHay(c) {
   const tab = (c.tables || []).map((tb) => [tb.caption, (tb.cols || []).join(" "), (tb.rows || []).map((r) => r.join(" ")).join(" ")].join(" ")).join(" ");
-  const tags = [c.tm ? "墨西哥时间 " + c.tm : "", c.src === "evan" ? (c.confirmed ? "来源 evan 页 已由 Casillas 确认上线" : "来源 evan 页") : "", c.conflict ? "与现行写法不同 以后台为准" : ""].join(" ");
+  const tags = [c.tm ? "墨西哥时间 " + c.tm : "", c.src === "evan" ? (c.confirmed ? "来源 evan 页 已确认上线" : "来源 evan 页") : "", c.conflict ? "与现行写法不同 以后台为准" : ""].join(" ");
   return [c.d, c.t, c.extra || "", tags, tab].join(" ");
 }
 function logTable(tb) {
@@ -812,7 +812,7 @@ function logTable(tb) {
 function logItem(c) {
   const tags = [];
   if (c.tm) tags.push("墨西哥时间 " + c.tm);
-  if (c.src === "evan") tags.push(c.confirmed ? "来源：evan 页，已由 Casillas 确认上线" : "来源：evan 页");
+  if (c.src === "evan") tags.push(c.confirmed ? "来源：evan 页，已确认上线" : "来源：evan 页");
   else if (c.src) tags.push("来源：" + c.src);
   if (c.conflict) tags.push("与现行写法不同，以后台为准");
   const tagHtml = '<div class="tltags">' + tags.map((x) => '<span class="tltag' + (x.indexOf("以后台为准") >= 0 ? " warn" : "") + '">' + esc(x) + "</span>").join("") + cpBtn(c.k) + "</div>";
